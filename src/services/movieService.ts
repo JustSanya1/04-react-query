@@ -4,19 +4,25 @@ import type { Movie } from '../types/movie';
 
 interface FilmsResponse{ 
   results: Movie[],
+  total_pages: number,
 }
 interface Options{
-  params: { query: string }
+  params: { query: string, page:number}
   headers:{Authorization:string}
+}
+interface moviesParams{
+  query: string,
+  page:number
 }
 
 
-export default async function fetchMovies(query: string): Promise<FilmsResponse> {
+export default async function fetchMovies({query, page}:moviesParams): Promise<FilmsResponse> {
 
 
   const options:Options = {
     params: {
-      query:query
+      query: query,
+      page:page
     },
   headers: {
     Authorization: `Bearer ${TMDBKey}`,
